@@ -1,4 +1,6 @@
 HELP.md
+.env
+gha-creds-*.json
 .gradle
 build/
 !gradle/wrapper/gradle-wrapper.jar
@@ -35,3 +37,5 @@ out/
 
 ### VS Code ###
 .vscode/
+
+/src/main/resources/application-local.yaml

@@ -1,0 +1,7 @@
+*
+!gradle/
+!gradlew
+!*.gradle
+!src/main/
+
+src/main/resources/application-local.yaml
