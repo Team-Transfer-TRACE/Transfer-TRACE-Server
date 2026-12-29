@@ -1,0 +1,18 @@
+services:
+  app:
+    environment:
+      SPRING_CONFIG_IMPORT: configtree:/run/trace-db/
+    volumes:
+      - ./db-secrets:/run/trace-db:ro
+  nginx:
+    environment:
+      GCP_VM_EXTERNAL_IP: ${GCP_VM_EXTERNAL_IP:?Set GCP_VM_EXTERNAL_IP}
+      NGINX_ENVSUBST_FILTER: "^GCP_VM_EXTERNAL_IP$"
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/prod.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - /etc/letsencrypt/live/trace:/etc/letsencrypt/live/trace:ro
+      - /etc/letsencrypt/archive/trace:/etc/letsencrypt/archive/trace:ro
+      - /var/www/acme:/var/www/acme:ro

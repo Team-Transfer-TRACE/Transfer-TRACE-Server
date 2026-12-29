@@ -1,0 +1,8 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:${TRACE_TEST_PORT:5434}/transfer_trace_test
+    username: trace
+    password: trace_test
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
